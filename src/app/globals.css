@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --foreground-rgb: 0, 0, 0;
+    --background-start-rgb: 214, 219, 220;
+    --background-end-rgb: 255, 255, 255;
+}
+
+body {
+    color: rgb(var(--foreground-rgb));
+    background: linear-gradient(to bottom,
+            transparent,
+            rgb(var(--background-end-rgb))) rgb(var(--background-start-rgb));
+    overflow: hidden;
+    /* For full screen app feel */
+    -webkit-tap-highlight-color: transparent;
+    /* Remove tap highlight on mobile */
+    touch-action: manipulation;
+    /* Improve touch responsiveness */
+}
+
+@layer utilities {
+    .text-balance {
+        text-wrap: balance;
+    }
+
+    /* Hide scrollbar utility for taskbar on mobile */
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* Retro Scrollbar - Desktop */
+@media (min-width: 768px) {
+    ::-webkit-scrollbar {
+        width: 16px;
+        background: #dfdfdf;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #eee;
+        border-left: 1px solid #000;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #c0c0c0;
+        border: 1px solid #fff;
+        box-shadow: 1px 1px 0 #000 inset, -1px -1px 0 #808080 inset;
+    }
+}
+
+/* Mobile Scrollbar - Thinner */
+@media (max-width: 767px) {
+    ::-webkit-scrollbar {
+        width: 8px;
+        background: #dfdfdf;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: #eee;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #c0c0c0;
+        border-radius: 4px;
+    }
+}
+
+/* Prevent text selection on mobile for better UX */
+@media (max-width: 767px) {
+    .select-none {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+}
